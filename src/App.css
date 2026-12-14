@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #fdf6f8;
+  --surface: #ffffff;
+  --surface-soft: #fff9fb;
+  --border-soft: #f1dce4;
+  --text-main: #2d2329;
+  --text-muted: #7a6772;
+  --pink-primary: #d96b94;
+  --pink-dark: #b34b72;
+  --pink-tint: #fce8f0;
+  --matcha-bg: #e7f3ec;
+  --matcha-text: #2f6b49;
+  --matcha-dot: #3f8f62;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(160deg, #fdf6f8 0%, #f5faf7 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 2.25rem 1rem;
+  line-height: 1.5;
+}
+
+#root {
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.container {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(217, 107, 148, 0.08);
+  overflow: hidden;
+}
+
+/* Header & Subheader */
+.header {
+  background: linear-gradient(120deg, #f8d7e4 0%, #e7f3ec 100%);
+  padding: 1.75rem 2rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Info Bar: Jumlah Mahasiswa & Jam Digital */
+.info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background-color: var(--surface-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.info-bar > div:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.info-bar > div:first-child::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--matcha-dot);
+}
+
+.badge {
+  background-color: var(--matcha-bg);
+  color: var(--matcha-text);
+  border: 1px solid #cce5d6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.clock-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(45, 35, 41, 0.04);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabel Data Mahasiswa */
+.table-wrapper {
+  padding: 1.5rem 2rem 2rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: var(--pink-tint);
+}
+
+th {
+  padding: 0.9rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pink-dark);
+  border-bottom: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  border-bottom: 1px solid #f7eaf0;
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fffcfd;
+}
+
+tbody tr:hover {
+  background-color: #fdf0f5;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td:first-child {
+  font-weight: 600;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+td a {
+  color: var(--pink-dark);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(179, 75, 114, 0.45);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+td a:hover {
+  color: var(--pink-primary);
+  border-bottom-style: solid;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 640px) {
+  body {
+    padding: 1rem 0.65rem;
+  }
+
+  .header,
+  .info-bar,
+  .table-wrapper {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .header h1 {
+    font-size: 1.45rem;
+  }
+
+  .clock-box {
+    width: 100%;
+    text-align: center;
+  }
+}
